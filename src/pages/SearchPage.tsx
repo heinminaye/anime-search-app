@@ -141,7 +141,7 @@ const SearchPage: React.FC = () => {
 
       <main className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Error */}
-        {error && (
+        {error && !error.includes('CANCELLED') && (
           <div className="mb-6">
             <Alert
               message="Search Error"
@@ -335,8 +335,9 @@ const SearchPage: React.FC = () => {
                   </p>
                 </div>
               }
-              imageStyle={{ height: 100 }}
+              styles={{ image: { height: 100 } }}
             />
+
             <div className="flex justify-center gap-3 mt-6">
               <Button
                 onClick={handleClearSearch}

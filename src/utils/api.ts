@@ -9,26 +9,23 @@ const api = axios.create({
 
 let cancelToken: CancelTokenSource | null = null;
 
-export const searchAnime = async (query: string, page: number = 1): Promise<AnimeSearchResponse> => {
-  if (cancelToken) {
-    cancelToken.cancel('Operation canceled due to new request.');
-  }
+export const searchAnime = async (
+  query: string,
+  page: number = 1
+): Promise<AnimeSearchResponse> => {
+  if (cancelToken) cancelToken.cancel('Operation canceled due to new request.');
 
   cancelToken = axios.CancelToken.source();
 
   try {
     const response = await api.get('/anime', {
-      params: {
-        q: query,
-        page,
-        limit: 24,
-      },
+      params: { q: query, page, limit: 24 },
       cancelToken: cancelToken.token,
     });
     return response.data;
   } catch (error) {
     if (axios.isCancel(error)) {
-      throw new Error('Request canceled');
+      throw new Error('SEARCH_CANCELLED');
     }
     throw error;
   }
